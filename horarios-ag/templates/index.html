@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de Horarios - Algoritmo Genetico</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Gerador automatico de horarios &mdash; Algoritmo Genetico (PyGAD)</h1>
+  <p>Cadastre os dados pelos formularios, ajuste os parametros do AG e gere a grade. Sem editar JSON na mao.</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Resumo do problema</h2>
+    <div class="stats" id="stats"></div>
+    <div id="viabilidade"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Configuracao da grade</h2>
+      <div class="linha">
+        <div>
+          <label>Numero de dias</label>
+          <input type="number" id="cfgDias" min="1" max="7" value="5">
+        </div>
+        <div>
+          <label>Numero de periodos</label>
+          <input type="number" id="cfgPeriodos" min="1" max="10" value="4">
+        </div>
+        <div style="flex:0">
+          <button id="btnAplicarGrade" class="sec">Aplicar</button>
+        </div>
+      </div>
+      <p class="muted" id="lblSlots"></p>
+    </div>
+
+    <div class="card">
+      <h2>Parametros do Algoritmo Genetico</h2>
+      <div class="linha">
+        <div>
+          <label>Populacao</label>
+          <input type="number" id="agPop" min="4" value="50">
+        </div>
+        <div>
+          <label>Geracoes</label>
+          <input type="number" id="agGer" min="1" value="200">
+        </div>
+        <div>
+          <label>Mutacao (%)</label>
+          <input type="number" id="agMut" min="0" max="100" value="12">
+        </div>
+        <div>
+          <label>Elitismo</label>
+          <select id="agElit">
+            <option value="1" selected>Ligado</option>
+            <option value="0">Desligado</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Professores</h2>
+      <label>Nome</label>
+      <input type="text" id="profNome" placeholder="Ex.: Ana">
+      <label>Disciplinas que leciona (separadas por virgula)</label>
+      <input type="text" id="profDisc" placeholder="Ex.: Matematica, Fisica">
+      <label>Disponibilidade (marque os slots em que PODE dar aula)</label>
+      <div id="profDispo"></div>
+      <div class="linha" style="margin-top:8px">
+        <button id="btnAddProf">Adicionar professor</button>
+        <button id="btnCancelProf" class="sec" style="display:none">Cancelar edicao</button>
+      </div>
+      <ul class="lista" id="listaProf"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Salas</h2>
+      <div class="linha">
+        <div>
+          <label>Nome</label>
+          <input type="text" id="salaNome" placeholder="Ex.: Sala 101">
+        </div>
+        <div>
+          <label>Capacidade</label>
+          <input type="number" id="salaCap" min="1" value="30">
+        </div>
+      </div>
+      <div class="linha" style="margin-top:8px">
+        <button id="btnAddSala">Adicionar sala</button>
+        <button id="btnCancelSala" class="sec" style="display:none">Cancelar edicao</button>
+      </div>
+      <ul class="lista" id="listaSala"></ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Disciplinas / turmas (aulas a alocar)</h2>
+    <div class="linha">
+      <div>
+        <label>Disciplina</label>
+        <input type="text" id="aulaDisc" placeholder="Ex.: Matematica">
+      </div>
+      <div>
+        <label>Professor</label>
+        <select id="aulaProf"></select>
+      </div>
+      <div>
+        <label>Turma</label>
+        <input type="text" id="aulaTurma" placeholder="Ex.: A">
+      </div>
+      <div>
+        <label>Tamanho</label>
+        <input type="number" id="aulaTam" min="1" value="30">
+      </div>
+    </div>
+    <div class="linha" style="margin-top:8px">
+      <button id="btnAddAula">Adicionar aula</button>
+      <button id="btnCancelAula" class="sec" style="display:none">Cancelar edicao</button>
+    </div>
+    <ul class="lista" id="listaAula"></ul>
+  </div>
+
+  <div class="card">
+    <div class="linha">
+      <button id="btnGerar" style="font-size:15px; padding:10px 22px;">Gerar grade</button>
+      <button id="btnExportar" class="sec">Exportar JSON</button>
+      <button id="btnImportar" class="sec">Importar JSON</button>
+      <input type="file" id="fileImport" accept="application/json" style="display:none">
+    </div>
+  </div>
+
+  <div class="card" id="painelAG" style="display:none">
+    <h2>Evolucao do Algoritmo Genetico</h2>
+    <div class="metricas" id="metricas"></div>
+    <h2 style="margin-top:16px">Convergencia (melhor fitness x geracao)</h2>
+    <canvas id="grafico" width="1100" height="320"></canvas>
+    <p class="muted" id="lblGeracao"></p>
+  </div>
+
+  <div class="card" id="painelGrade" style="display:none">
+    <h2>Grade gerada</h2>
+    <div class="tabs" id="tabsVisao">
+      <button data-modo="geral" class="ativo">Geral</button>
+      <button data-modo="turma">Por turma</button>
+      <button data-modo="professor">Por professor</button>
+      <button data-modo="sala">Por sala</button>
+    </div>
+    <div id="saidaGrade"></div>
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

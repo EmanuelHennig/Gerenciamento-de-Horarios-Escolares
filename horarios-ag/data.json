@@ -1,0 +1,42 @@
+{
+  "dias": ["Seg", "Ter", "Qua", "Qui", "Sex"],
+  "periodos": ["1o", "2o", "3o", "4o"],
+
+  "professores": [
+    { "id": "P1", "nome": "Ana" },
+    { "id": "P2", "nome": "Bruno" },
+    { "id": "P3", "nome": "Carla" },
+    { "id": "P4", "nome": "Diego" }
+  ],
+
+  "salas": [
+    { "id": "S1", "nome": "Sala 101", "capacidade": 30 },
+    { "id": "S2", "nome": "Sala 102", "capacidade": 40 },
+    { "id": "S3", "nome": "Lab",      "capacidade": 20 }
+  ],
+
+  "aulas": [
+    { "disciplina": "Matematica",   "professor": "P1", "turma": "A", "tamanho": 28 },
+    { "disciplina": "Fisica",       "professor": "P1", "turma": "A", "tamanho": 28 },
+    { "disciplina": "Portugues",    "professor": "P2", "turma": "A", "tamanho": 35 },
+    { "disciplina": "Historia",     "professor": "P2", "turma": "B", "tamanho": 38 },
+    { "disciplina": "Quimica",      "professor": "P3", "turma": "B", "tamanho": 18 },
+    { "disciplina": "Biologia",     "professor": "P3", "turma": "B", "tamanho": 18 },
+    { "disciplina": "Geografia",    "professor": "P4", "turma": "A", "tamanho": 30 },
+    { "disciplina": "Ingles",       "professor": "P4", "turma": "B", "tamanho": 25 },
+    { "disciplina": "Educacao Fisica", "professor": "P1", "turma": "B", "tamanho": 38 }
+  ],
+
+  "disponibilidade": {
+    "P1": [
+      ["Seg", "1o"], ["Seg", "2o"], ["Seg", "3o"], ["Seg", "4o"],
+      ["Ter", "1o"], ["Ter", "2o"], ["Ter", "3o"], ["Ter", "4o"],
+      ["Qua", "1o"], ["Qua", "2o"], ["Qua", "3o"], ["Qua", "4o"]
+    ],
+    "P3": [
+      ["Qua", "1o"], ["Qua", "2o"], ["Qua", "3o"], ["Qua", "4o"],
+      ["Qui", "1o"], ["Qui", "2o"], ["Qui", "3o"], ["Qui", "4o"],
+      ["Sex", "1o"], ["Sex", "2o"], ["Sex", "3o"], ["Sex", "4o"]
+    ]
+  }
+}
